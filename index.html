@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مذاكرة البرق ⚡ | مراجعة إنجليزي ثاني متوسط</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo & Tajawal for Arabic + Poppins for English -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Poppins:wght@500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        arabic: ['Cairo', 'Tajawal', 'sans-serif'],
+                        english: ['Poppins', 'sans-serif'],
+                    },
+                    animation: {
+                        'bounce-slow': 'bounce 2.5s infinite',
+                        'pop': 'pop 0.25s ease-out forwards',
+                        'shake': 'shake 0.4s cubic-bezier(.36,.07,.19,.97) both',
+                    },
+                    keyframes: {
+                        pop: {
+                            '0%': { transform: 'scale(0.94)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' }
+                        },
+                        shake: {
+                            '10%, 90%': { transform: 'translate3d(-2px, 0, 0)' },
+                            '20%, 80%': { transform: 'translate3d(4px, 0, 0)' },
+                            '30%, 50%, 70%': { transform: 'translate3d(-5px, 0, 0)' },
+                            '40%, 60%': { transform: 'translate3d(5px, 0, 0)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            background-color: #090D16;
+            color: #F8FAFC;
+            background-image:
+                radial-gradient(circle at 10% 15%, rgba(56, 189, 248, 0.12) 0%, transparent 35%),
+                radial-gradient(circle at 90% 80%, rgba(168, 85, 247, 0.14) 0%, transparent 40%),
+                radial-gradient(circle at 50% 45%, rgba(16, 185, 129, 0.06) 0%, transparent 50%);
+            min-height: 100vh;
+        }
+
+        .en {
+            font-family: 'Poppins', sans-serif;
+            direction: ltr;
+            unicode-bidi: isolate;
+        }
+
+        .glass {
+            background: rgba(17, 24, 39, 0.82);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .btn-3d {
+            transition: all 0.14s ease;
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.4);
+        }
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.4);
+        }
+
+        .tab-active {
+            background: linear-gradient(135deg, #3B82F6 0%, #8B5CF6 100%);
+            color: #FFFFFF;
+            box-shadow: 0 6px 20px -4px rgba(99, 102, 241, 0.5);
+            border-color: transparent;
+        }
+
+        /* 3D Flashcard Flip */
+        .perspective {
+            perspective: 1000px;
+        }
+        .flip-inner {
+            transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flipped .flip-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-front, .flip-back {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .flip-back {
+            transform: rotateY(180deg);
+        }
+
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #090D16; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
+    </style>
+</head>
+<body class="antialiased flex flex-col selection:bg-sky-500 selection:text-white">
+
+    <!-- Top Gamified Header -->
+    <header class="sticky top-0 z-40 glass border-b border-slate-800/80 px-3 sm:px-6 py-3">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand -->
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 via-orange-500 to-pink-600 flex items-center justify-center text-white text-xl shadow-lg shadow-orange-500/30">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="font-black text-base sm:text-xl text-white">مذاكرة البرق ⚡</h1>
+                        <span class="hidden sm:inline-block text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30">
+                            ثاني متوسط - الفترة الثانية
+                        </span>
+                    </div>
+                    <p class="text-[11px] text-slate-400">شرح + ترجمة + حفظ صاروخي لورقة المراجعة كاملة</p>
+                </div>
+            </div>
+
+            <!-- Player Progress & Audio -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Mastery Bar -->
+                <div class="bg-slate-900/90 border border-slate-700/80 rounded-2xl px-3 py-1.5 flex items-center gap-2.5">
+                    <div class="text-right">
+                        <div class="flex items-center justify-between gap-3 text-[11px] font-bold">
+                            <span class="text-slate-300">نقاط البرق</span>
+                            <span class="text-amber-400 font-black"><span id="xp-display">0</span> XP</span>
+                        </div>
+                        <div class="w-24 sm:w-28 h-1.5 bg-slate-800 rounded-full overflow-hidden mt-1">
+                            <div id="mastery-bar" class="h-full bg-gradient-to-l from-emerald-400 to-sky-500 transition-all duration-500" style="width: 10%"></div>
+                        </div>
+                    </div>
+                    <div class="w-8 h-8 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center font-black text-xs" id="streak-badge" title="سلسلة الإجابات الصح">
+                        🔥<span id="streak-display">0</span>
+                    </div>
+                </div>
+
+                <!-- Sound FX Toggle -->
+                <button onclick="sfx.toggle()" class="w-10 h-10 rounded-2xl bg-slate-900 border border-slate-700 hover:border-sky-500 text-slate-300 flex items-center justify-center transition" title="تشغيل/كتم المؤثرات">
+                    <i id="sfx-icon" class="fa-solid fa-volume-high"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs (4 Core Pillars of the PDF) -->
+        <nav class="max-w-6xl mx-auto mt-3 pt-2.5 border-t border-slate-800/70 grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <button onclick="nav.switchTab('tab-reading')" id="btn-tab-reading" class="tab-active py-2.5 px-3 rounded-xl border border-slate-800 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 transition">
+                <i class="fa-solid fa-book-open"></i>
+                <span>1. القطعة والترجمة</span>
+            </button>
+            <button onclick="nav.switchTab('tab-grammar')" id="btn-tab-grammar" class="bg-slate-900/70 hover:bg-slate-800 text-slate-300 py-2.5 px-3 rounded-xl border border-slate-800 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 transition">
+                <i class="fa-solid fa-wand-magic-sparkles text-purple-400"></i>
+                <span>2. شفرة القواعد</span>
+            </button>
+            <button onclick="nav.switchTab('tab-vocab')" id="btn-tab-vocab" class="bg-slate-900/70 hover:bg-slate-800 text-slate-300 py-2.5 px-3 rounded-xl border border-slate-800 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 transition">
+                <i class="fa-solid fa-bolt text-amber-400"></i>
+                <span>3. كلمات وإملاء البرق</span>
+            </button>
+            <button onclick="nav.switchTab('tab-games')" id="btn-tab-games" class="bg-slate-900/70 hover:bg-slate-800 text-slate-300 py-2.5 px-3 rounded-xl border border-slate-800 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 transition">
+                <i class="fa-solid fa-gamepad text-emerald-400"></i>
+                <span>4. ألعاب الاختبار</span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Toast Notification -->
+    <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none w-full max-w-md px-4 flex flex-col gap-2"></div>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-6">
+
+        <!-- =================================================================
+             TAB 1: READING PASSAGE & TRANSLATION (القطعة والفهم والترجمة)
+             ================================================================= -->
+        <section id="tab-reading" class="animate-pop space-y-6">
+            <!-- Hero Banner -->
+            <div class="glass rounded-3xl p-5 sm:p-6 border border-sky-500/25 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                <div>
+                    <span class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-300 text-xs font-extrabold border border-sky-500/30">
+                        السؤال الأول في الورقة • Reading Comprehension
+                    </span>
+                    <h2 class="text-xl sm:text-2xl font-black text-white mt-2">قصة مطعم سامي في جدة (Sami's Restaurant)</h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                        اضغط على أي جملة عشان تسمع نطقها الصحيح بالإنجليزي 🔊 وتشوف ترجمتها والكلمات اللي تجي عليها الأسئلة!
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-2 shrink-0">
+                    <button onclick="readingModule.speakFullPassage()" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold btn-3d flex items-center gap-2">
+                        <i class="fa-solid fa-volume-high"></i> اسمع القطعة كاملة
+                    </button>
+                    <button onclick="readingModule.toggleAllTranslations()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-extrabold transition flex items-center gap-2">
+                        <i class="fa-solid fa-language"></i> <span id="toggle-trans-label">إخفاء/إظهار الترجمة</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Interactive Bilingual Passage (7 Cols) -->
+                <div class="lg:col-span-7 glass rounded-3xl p-5 sm:p-6 space-y-3 border border-slate-800">
+                    <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+                        <h3 class="font-extrabold text-sm text-sky-400 flex items-center gap-2">
+                            <i class="fa-solid fa-align-left"></i> النص مترجم جملة بجملة
+                        </h3>
+                        <span class="text-[11px] text-slate-400">اضغط على الجملة للنطق 🎧</span>
+                    </div>
+
+                    <div id="passage-sentences-list" class="space-y-3">
+                        <!-- Injected via JS -->
+                    </div>
+
+                    <!-- Key Vocabulary Spotlight for Passage -->
+                    <div class="mt-5 pt-4 border-t border-slate-800">
+                        <h4 class="text-xs font-extrabold text-amber-400 mb-3 flex items-center gap-1.5">
+                            <i class="fa-solid fa-key"></i> كلمات مفتاحية من القطعة (احفظها بلمح البصر):
+                        </h4>
+                        <div id="passage-keywords-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                            <!-- Injected via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Exact PDF Passage Questions Interactive Practice (5 Cols) -->
+                <div class="lg:col-span-5 glass rounded-3xl p-5 sm:p-6 border border-emerald-500/25 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
+                            <h3 class="font-extrabold text-base text-emerald-400 flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check"></i> حل أسئلة القطعة من الورقة
+                            </h3>
+                            <span class="text-xs font-bold bg-emerald-500/15 text-emerald-300 px-2.5 py-1 rounded-lg">5 أسئلة</span>
+                        </div>
+
+                        <div id="passage-questions-container" class="space-y-4">
+                            <!-- Injected via JS -->
+                        </div>
+                    </div>
+
+                    <div class="mt-5 p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200 leading-relaxed">
+                        <strong>💡 زبدة القطعة للاختبار:</strong><br>
+                        • وين المطعم؟ في <strong>Jeddah</strong> (جدة).<br>
+                        • مين أخذ الطلب؟ <strong>The waiter</strong> (النادل/الجرسون).<br>
+                        • المقبلات كانت <strong>soup</strong> (شوربة) مو سلطة!<br>
+                        • الطبق الرئيسي <strong>grilled chicken</strong> (دجاج مشوي) والأكل كان <strong>delicious</strong> (لذيذ).
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             TAB 2: GRAMMAR HACKS (القواعد بذكاء - شفرة الحل السريع)
+             ================================================================= -->
+        <section id="tab-grammar" class="hidden animate-pop space-y-6">
+            <div class="glass rounded-3xl p-5 sm:p-6 border border-purple-500/30">
+                <span class="px-3 py-1 rounded-full bg-purple-500/15 text-purple-300 text-xs font-extrabold border border-purple-500/30">
+                    السؤال الثاني والثالث في الورقة • Grammar & Reorder
+                </span>
+                <h2 class="text-xl sm:text-2xl font-black text-white mt-2">شفرات القواعد السريعة ⚡ (حلّها في ثانيتين!)</h2>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                    جمعنا لك كل أسئلة القواعد والترتيب الموجودة في ورقتك، مع "كلمة السر" اللي تخليك تعرف الجواب الصح بدون تعقيد.
+                </p>
+            </div>
+
+            <!-- Grammar Hack Cards Grid -->
+            <div id="grammar-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Injected via JS -->
+            </div>
+        </section>
+
+        <!-- =================================================================
+             TAB 3: VOCABULARY & SPELLING LIGHTNING TRICKS (الكلمات والإملاء)
+             ================================================================= -->
+        <section id="tab-vocab" class="hidden animate-pop space-y-6">
+            <div class="glass rounded-3xl p-5 sm:p-6 border border-amber-500/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div>
+                    <span class="px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 text-xs font-extrabold border border-amber-500/30">
+                        الأسئلة 4 و 5 و 6 و 7 في الورقة • Vocabulary & Spelling
+                    </span>
+                    <h2 class="text-xl sm:text-2xl font-black text-white mt-2">بطاقات الحفظ الصاروخي + الحروف الناقصة 🚀</h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                        اضغط على البطاقة عشان تقلبها وتشوف <strong class="text-amber-300">حيلة الحفظ السريع</strong>، واضغط "حفظتها ⚡" عشان تكمل شريط الإتقان!
+                    </p>
+                </div>
+
+                <!-- Mastery Counter -->
+                <div class="bg-slate-900 border border-slate-700 rounded-2xl px-4 py-3 text-center shrink-0">
+                    <span class="text-xs text-slate-400 block">الكلمات المحفوظة</span>
+                    <span class="text-xl font-black text-emerald-400"><span id="vocab-mastered-count">0</span> / <span id="vocab-total-count">12</span></span>
+                </div>
+            </div>
+
+            <!-- Filter Pills -->
+            <div class="flex flex-wrap gap-2">
+                <button onclick="vocabModule.filter('all')" id="vfilter-all" class="px-4 py-2 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-xs transition">
+                    الكل (12 كلمة)
+                </button>
+                <button onclick="vocabModule.filter('pictures')" id="vfilter-pictures" class="px-4 py-2 rounded-xl bg-slate-900 text-slate-300 border border-slate-700 font-extrabold text-xs transition">
+                    كلمات الصور (السؤال 4)
+                </button>
+                <button onclick="vocabModule.filter('meaning')" id="vfilter-meaning" class="px-4 py-2 rounded-xl bg-slate-900 text-slate-300 border border-slate-700 font-extrabold text-xs transition">
+                    المعاني والوظائف (السؤال 5)
+                </button>
+                <button onclick="vocabModule.filter('spelling')" id="vfilter-spelling" class="px-4 py-2 rounded-xl bg-slate-900 text-slate-300 border border-slate-700 font-extrabold text-xs transition">
+                    الحروف الناقصة (السؤال 6 و 7)
+                </button>
+            </div>
+
+            <!-- Flashcards Grid -->
+            <div id="vocab-flashcards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Injected via JS -->
+            </div>
+        </section>
+
+        <!-- =================================================================
+             TAB 4: LIGHTNING MINI-GAMES & MOCK EXAM (ألعاب الاختبار)
+             ================================================================= -->
+        <section id="tab-games" class="hidden animate-pop space-y-6">
+            <!-- Game Selector Hub -->
+            <div id="games-hub-view" class="space-y-6">
+                <div class="glass rounded-3xl p-5 sm:p-6 border border-emerald-500/30">
+                    <h2 class="text-xl sm:text-2xl font-black text-white">اختر لعبتك واختبر حفظك لورقة المراجعة 🎮</h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                        كل الأسئلة في هذي الألعاب مأخوذة نصياً من ورقة مراجعة ثاني متوسط عشان تدخل الاختبار وأنت ضامن الدرجة الكاملة!
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- Game 1: 60-Second Lightning Quiz -->
+                    <div onclick="gamesEngine.startGame('quiz')" class="glass rounded-3xl p-6 border border-slate-800 hover:border-sky-500 cursor-pointer transition-all hover:-translate-y-1 group">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center text-2xl text-white shadow-lg">
+                                <i class="fa-solid fa-bolt"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-xl bg-sky-500/15 text-sky-300 text-xs font-extrabold">+150 XP</span>
+                        </div>
+                        <h3 class="text-lg font-black text-white group-hover:text-sky-300 transition">1. تحدي البرق السريع (اختيار من متعدد)</h3>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed">
+                            جميع أسئلة الاختيار من متعدد والصح والخطأ من الورقة مع شرح فوري بالعربي لكل إجابة!
+                        </p>
+                    </div>
+
+                    <!-- Game 2: Spelling Sniper -->
+                    <div onclick="gamesEngine.startGame('spelling')" class="glass rounded-3xl p-6 border border-slate-800 hover:border-amber-500 cursor-pointer transition-all hover:-translate-y-1 group">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-2xl text-white shadow-lg">
+                                <i class="fa-solid fa-crosshairs"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-xl bg-amber-500/15 text-amber-300 text-xs font-extrabold">+150 XP</span>
+                        </div>
+                        <h3 class="text-lg font-black text-white group-hover:text-amber-300 transition">2. قناص الحروف الناقصة (السؤال 4 و 6 و 7)</h3>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed">
+                            تدرب على إكمال الحروف الناقصة (<span class="en">co_fee, hob_y, a_tist, a_tronaut</span>) واختيار كلمات الصور بسرعة!
+                        </p>
+                    </div>
+
+                    <!-- Game 3: Sentence Builder -->
+                    <div onclick="gamesEngine.startGame('builder')" class="glass rounded-3xl p-6 border border-slate-800 hover:border-purple-500 cursor-pointer transition-all hover:-translate-y-1 group">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center text-2xl text-white shadow-lg">
+                                <i class="fa-solid fa-puzzle-piece"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-xl bg-purple-500/15 text-purple-300 text-xs font-extrabold">+120 XP</span>
+                        </div>
+                        <h3 class="text-lg font-black text-white group-hover:text-purple-300 transition">3. ركّب الجملة الصح (السؤال 3 في الورقة)</h3>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed">
+                            رتب الكلمات المبعثرة لـ (<span class="en">She sometimes cooks dinner</span>) وجاوب على (<span class="en">Is there any milk?</span>) بلمسة زر!
+                        </p>
+                    </div>
+
+                    <!-- Game 4: Full Mock Exam Simulation -->
+                    <div onclick="gamesEngine.startGame('mock')" class="glass rounded-3xl p-6 border border-emerald-500/40 hover:border-emerald-400 cursor-pointer transition-all hover:-translate-y-1 group bg-gradient-to-bl from-emerald-950/30 to-slate-900/80">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-2xl text-white shadow-lg">
+                                <i class="fa-solid fa-award"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-xl bg-emerald-500/20 text-emerald-300 text-xs font-extrabold border border-emerald-500/30">شهادة تفوق 🏆</span>
+                        </div>
+                        <h3 class="text-lg font-black text-white group-hover:text-emerald-300 transition">4. محاكاة الاختبار النهائي (من 20 درجة)</h3>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed">
+                            اختبر نفسك في نموذج الورقة كامل من البداية للنهاية وطلع نتيجتك من 20 مع شهادة تفوق باسمك!
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Game Arena Container -->
+            <div id="active-game-arena" class="hidden max-w-3xl mx-auto">
+                <!-- Injected dynamically by gamesEngine -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-4 text-center text-xs text-slate-500 border-t border-slate-800/70 mt-auto">
+        مذاكرة البرق ⚡ • مصمم خصيصاً لمراجعة مادة اللغة الإنجليزية - الصف الثاني متوسط (الفترة الثانية)
+    </footer>
+
+    <!-- =================================================================
+         JAVASCRIPT DATA & INTERACTIVE ENGINE (100% TAILORED TO THE PDF)
+         ================================================================= -->
+    <script>
+        /**
+         * 1. Sound Effects & English Speech Synthesizer
+         */
+        const sfx = {
+            enabled: true,
+            ctx: null,
+            init() {
+                if (!this.ctx) {
+                    const AC = window.AudioContext || window.webkitAudioContext;
+                    if (AC) this.ctx = new AC();
+                }
+            },
+            toggle() {
+                this.enabled = !this.enabled;
+                document.getElementById('sfx-icon').className = this.enabled
+                    ? 'fa-solid fa-volume-high'
+                    : 'fa-solid fa-volume-xmark text-slate-500';
+                app.toast(this.enabled ? 'تم تشغيل الصوت 🔊' : 'تم كتم الصوت 🔇', 'info');
+            },
+            tone(freq, type, dur, delay = 0) {
+                if (!this.enabled) return;
+                this.init();
+                if (!this.ctx) return;
+                try {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
+                    gain.gain.setValueAtTime(0.11, this.ctx.currentTime + delay);
+                    gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + delay + dur);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(this.ctx.currentTime + delay);
+                    osc.stop(this.ctx.currentTime + delay + dur);
+                } catch (e) {}
+            },
+            good() {
+                this.tone(523.25, 'sine', 0.14, 0);
+                this.tone(659.25, 'sine', 0.14, 0.08);
+                this.tone(783.99, 'sine', 0.22, 0.16);
+            },
+            bad() {
+                this.tone(210, 'sawtooth', 0.2, 0);
+                this.tone(165, 'sawtooth', 0.28, 0.12);
+            },
+            tap() {
+                this.tone(460, 'triangle', 0.06, 0);
+            },
+            celebrate() {
+                [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => this.tone(f, 'triangle', 0.22, i * 0.1));
+                if (typeof confetti === 'function') {
+                    confetti({ particleCount: 80, spread: 70, origin: { y: 0.6 } });
+                }
+            },
+            speak(englishText) {
+                if (!('speechSynthesis' in window)) {
+                    app.toast('متصفحك لا يدعم النطق الصوتي التلقائي', 'info');
+                    return;
+                }
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(englishText);
+                utter.lang = 'en-US';
+                utter.rate = 0.88; // Clear slightly slower pace for students
+                window.speechSynthesis.speak(utter);
+            }
+        };
+
+        /**
+         * 2. Exact PDF Dataset (Every Single Word, Rule, & Question from the 4 Pages)
+         */
+        const pdfData = {
+            passageSentences: [
+                {
+                    en: "Last Friday, Sami opened a new restaurant in Jeddah.",
+                    ar: "الجمعة الماضية، افتتح سامي مطعماً جديداً في جدة.",
+                    highlight: "Jeddah"
+                },
+                {
+                    en: "Ali and Omar visited to try the food.",
+                    ar: "زاره علي وعمر لتجربة الطعام.",
+                    highlight: "try the food"
+                },
+                {
+                    en: "The waiter took their order.",
+                    ar: "أخذ النادل (الجرسون) طلبهما.",
+                    highlight: "The waiter"
+                },
+                {
+                    en: "They had soup as an appetizer.",
+                    ar: "تناولا الشوربة كمقبلات (انتبه: شوربة مو سلطة!).",
+                    highlight: "soup as an appetizer"
+                },
+                {
+                    en: "They ordered grilled chicken as a main dish.",
+                    ar: "طلبا دجاجاً مشوياً كطبق رئيسي.",
+                    highlight: "grilled chicken"
+                },
+                {
+                    en: "They had chocolate cake for dessert.",
+                    ar: "تناولا كيكة الشوكولاتة للتحلية (الحلى).",
+                    highlight: "chocolate cake"
+                },
+                {
+                    en: "They drank orange juice.",
+                    ar: "شربا عصير البرتقال.",
+                    highlight: "orange juice"
+                },
+                {
+                    en: "The food was delicious and the prices were reasonable.",
+                    ar: "كان الطعام لذيذاً والأسعار معقولة.",
+                    highlight: "delicious"
+                }
+            ],
+
+            passageKeywords: [
+                { en: "restaurant", ar: "مطعم", emoji: "🍽️" },
+                { en: "waiter", ar: "نادل / جرسون", emoji: "🤵" },
+                { en: "appetizer", ar: "مقبلات", emoji: "🥣" },
+                { en: "main dish", ar: "طبق رئيسي", emoji: "🍗" },
+                { en: "dessert", ar: "حلى / تحلية", emoji: "🍰" },
+                { en: "delicious", ar: "لذيذ", emoji: "😋" }
+            ],
+
+            passageQuestions: [
+                {
+                    id: "pq1",
+                    type: "mcq",
+                    q: "1. Where is Sami's restaurant? (أين يقع مطعم سامي؟)",
+                    options: ["a- Jeddah", "b- Tabuk", "c- Dammam"],
+                    correct: 0,
+                    why: "في أول سطر: opened a new restaurant in Jeddah (في جدة)."
+                },
+                {
+                    id: "pq2",
+                    type: "mcq",
+                    q: "2. Who took their order? (من أخذ طلبهم؟)",
+                    options: ["a- The chef", "b- The waiter", "c- The manager"],
+                    correct: 1,
+                    why: "في القطعة: The waiter took their order (النادل)."
+                },
+                {
+                    id: "pq3",
+                    type: "mcq",
+                    q: "3. What was their main dish? (ماذا كان طبقهم الرئيسي؟)",
+                    options: ["a- pasta", "b- steak", "c- grilled chicken"],
+                    correct: 2,
+                    why: "في القطعة: ordered grilled chicken as a main dish (دجاج مشوي)."
+                },
+                {
+                    id: "pq4",
+                    type: "tf",
+                    q: "B1. Ali and Omar ordered salad as an appetizer. (طلبا سلطة كمقبلات؟)",
+                    options: ["✓ صح (True)", "✗ خطأ (False)"],
+                    correct: 1,
+                    why: "خطأ (✗)! لأنهم طلبوا شوربة (soup) كمقبلات مو سلطة."
+                },
+                {
+                    id: "pq5",
+                    type: "tf",
+                    q: "B2. The food was delicious. (كان الطعام لذيذاً؟)",
+                    options: ["✓ صح (True)", "✗ خطأ (False)"],
+                    correct: 0,
+                    why: "صح (✓)! آخر سطر: The food was delicious."
+                }
+            ],
+
+            grammarRules: [
+                {
+                    num: "سؤال 2 - فقرة 1",
+                    title: "السؤال عن عدد المرات (How often)",
+                    questionEn: "How often ____ you work out?",
+                    options: ["a- do", "b- does", "c- is"],
+                    answer: "do",
+                    hackTitle: "شفرة الحل السريع ⚡",
+                    hackText: "طالع بعد الفراغ مباشرة: لقيت الضمير (you)؟ الضمير you في المضارع البسيط ياخذ (do) بدون تفكير! أما (does) تجي مع المفرد (he / she / it) فقط."
+                },
+                {
+                    num: "سؤال 2 - فقرة 2",
+                    title: "الماضي مع المفرد والجمع (was / were)",
+                    questionEn: "Where ____ the football game?",
+                    options: ["a- was", "b- am", "c- were"],
+                    answer: "was",
+                    hackTitle: "شفرة الحل السريع ⚡",
+                    hackText: "كلمة (the football game) معناها مباراة كرة القدم (مفرد واحد بدون s جمع). والمفرد في الماضي ياخذ (was)! أما (were) للجمع."
+                },
+                {
+                    num: "سؤال 2 - فقرة 3",
+                    title: "الماضي البسيط مع (yesterday)",
+                    questionEn: "Omar ____ Math yesterday.",
+                    options: ["a- study", "b- studied", "c- studying"],
+                    answer: "studied",
+                    hackTitle: "شفرة الحل السريع ⚡",
+                    hackText: "شفت كلمة (yesterday) يعني أمس؟ هذي علامة الماضي! على طول اختر الفعل اللي ينتهي بـ (ed) وهو (studied)."
+                },
+                {
+                    num: "سؤال 2 - فقرة 4",
+                    title: "قاعدة (enough) و (too) مع الصفات",
+                    questionEn: "The tea is hot ____ I can drink it.",
+                    options: ["a- too", "b- enough", "c- much"],
+                    answer: "enough",
+                    hackTitle: "شفرة الحل السريع ⚡",
+                    hackText: "ركز في مكان الفراغ! الفراغ جاء (بعد) الصفة (hot) ومعناه الشاي ساخن (بما فيه الكفاية) أقدر أشربه (I can drink it) -> نختار (enough). أما (too) تجي (قبل) الصفة وتمنع الفعل!"
+                },
+                {
+                    num: "سؤال 2 - فقرة 5",
+                    title: "الفرق بين (some) و (any)",
+                    questionEn: "There are ____ burgers.",
+                    options: ["a- a", "b- any", "c- some"],
+                    answer: "some",
+                    hackTitle: "شفرة الحل السريع ⚡",
+                    hackText: "الجملة مثبتة (لا فيها نفي not ولا علامة سؤال ؟) وكلمة (burgers) جمع -> نختار (some) فوراً! أما (any) ما تجي إلا مع النفي والسؤال."
+                },
+                {
+                    num: "سؤال 3 - فقرة A",
+                    title: "ترتيب الجملة مع ظروف التكرار (Reorder)",
+                    questionEn: "sometimes / She / dinner / cooks.",
+                    options: ["She sometimes cooks dinner."],
+                    answer: "She sometimes cooks dinner.",
+                    hackTitle: "شفرة الترتيب الذهبية ⚡",
+                    hackText: "احفظ القاعدة: 1️⃣ ابدأ بالفاعل اللي أوله حرف كبير (She) ⬅️ 2️⃣ حط ظرف التكرار (sometimes) قبل الفعل الأساسي ⬅️ 3️⃣ الفعل (cooks) ⬅️ 4️⃣ المفعول به (dinner)."
+                },
+                {
+                    num: "سؤال 3 - فقرة B",
+                    title: "الإجابة بالنفي على (Is there any...؟)",
+                    questionEn: "Is there any milk? ➔ No, _______________",
+                    options: ["No, there isn't any milk."],
+                    answer: "No, there isn't any milk.",
+                    hackTitle: "شفرة التحويل السريع ⚡",
+                    hackText: "سوّ حركة المقص لأول كلمتين (Is there) تصير (there is)، وبما إن الجواب يبدأ بـ (No) نحط النفي (isn't) ونكمّل (any milk)!"
+                }
+            ],
+
+            vocabList: [
+                {
+                    id: "v1",
+                    category: "pictures",
+                    en: "shrimp",
+                    ar: "روبيان / جمبري",
+                    emoji: "🍤",
+                    examTag: "السؤال 4 (تحت الصورة)",
+                    trick: "تخيل شكل حرف S في بداية shrimp كأنه روبيانة مقوسة 🍤!"
+                },
+                {
+                    id: "v2",
+                    category: "pictures",
+                    en: "Stadium",
+                    ar: "ملعب رياضي",
+                    emoji: "🏟️",
+                    examTag: "السؤال 4 (تحت الصورة)",
+                    trick: "تشبه كلمة (ستاد) بالعربي: ستاد رياضي = Stadium 🏟️."
+                },
+                {
+                    id: "v3",
+                    category: "pictures",
+                    en: "cheese cake",
+                    ar: "تشيز كيك (كيكة الجبن)",
+                    emoji: "🍰",
+                    examTag: "السؤال 4 (تحت الصورة)",
+                    trick: "مقسومة كلمتين واضحتين: cheese (جبن) + cake (كيك) 🍰."
+                },
+                {
+                    id: "v4",
+                    category: "pictures",
+                    en: "video games",
+                    ar: "ألعاب فيديو",
+                    emoji: "🎮",
+                    examTag: "السؤال 4 (تحت الصورة)",
+                    trick: "كلمتين مشهورتين: video (فيديو) + games (ألعاب) 🎮."
+                },
+                {
+                    id: "v5",
+                    category: "meaning",
+                    en: "chef",
+                    ar: "طباخ / شيف",
+                    emoji: "👨‍🍳",
+                    examTag: "السؤال 5 (knows how to cook)",
+                    trick: "أول ما تشوف في الجملة كلمة (cook = يطبخ) على طول اربطها بـ (chef = طباخ) 👨‍🍳!"
+                },
+                {
+                    id: "v6",
+                    category: "meaning",
+                    en: "architect",
+                    ar: "مهندس معماري",
+                    emoji: "🏛️",
+                    examTag: "السؤال 5 (خيار مشتت)",
+                    trick: "مشتت في سؤال الطباخ: architect يصمم مباني، مو أكل!"
+                },
+                {
+                    id: "v7",
+                    category: "meaning",
+                    en: "teacher",
+                    ar: "معلم / أستاذ",
+                    emoji: "👨‍🏫",
+                    examTag: "السؤال 5 (خيار مشتت)",
+                    trick: "معروفة: teach يدرّس ➔ teacher معلم."
+                },
+                {
+                    id: "v8",
+                    category: "meaning",
+                    en: "script",
+                    ar: "خط عربي / نص كتابي",
+                    emoji: "✒️",
+                    examTag: "السؤال 5 (Thuluth is a long and elegant script)",
+                    trick: "شفت كلمة (Thuluth = خط الثلث) أو (elegant = أنيق)؟ خط الثلث هو نوع خط، وكلمة خط بالإنجليزي هي (script) ✒️."
+                },
+                {
+                    id: "v9",
+                    category: "spelling",
+                    en: "coffee",
+                    missingView: "co_fee",
+                    missingLetter: "f",
+                    ar: "قهوة",
+                    emoji: "☕",
+                    examTag: "السؤال 6 (حرف ناقص: f)",
+                    trick: "القهوة فيها دبل f ودبل e! يعني (co + ff + ee). الناقص حرف (f) ☕."
+                },
+                {
+                    id: "v10",
+                    category: "spelling",
+                    en: "hobby",
+                    missingView: "hob_y",
+                    missingLetter: "b",
+                    ar: "هواية",
+                    emoji: "🎨",
+                    examTag: "السؤال 6 (حرف ناقص: b)",
+                    trick: "كلمة hobby في نصها حرفين b توأم (bb)! الناقص حرف (b) 🎨."
+                },
+                {
+                    id: "v11",
+                    category: "spelling",
+                    en: "artist",
+                    missingView: "a_tist",
+                    missingLetter: "r",
+                    ar: "فنان / رسام",
+                    emoji: "🖌️",
+                    examTag: "السؤال 7 (اكتب الحرف الناقص: r)",
+                    trick: "أصلها كلمة (art = فن) وزدنا عليها (ist) فصارت (artist). الحرف الثاني الناقص هو (r) 🖌️."
+                },
+                {
+                    id: "v12",
+                    category: "spelling",
+                    en: "astronaut",
+                    missingView: "a_tronaut",
+                    missingLetter: "s",
+                    ar: "رائد فضاء",
+                    emoji: "👨‍🚀",
+                    examTag: "السؤال 7 (اكتب الحرف الناقص: s)",
+                    trick: "تبدأ بـ (as) مثل كلمة (star = نجم)! الحرف الثاني الناقص هو (s) 👨‍🚀."
+                }
+            ]
+        };
+
+        /**
+         * 3. Main App State & Navigation Controller
+         */
+        const app = {
+            xp: parseInt(localStorage.getItem('lb_xp') || '0', 10),
+            streak: parseInt(localStorage.getItem('lb_streak') || '0', 10),
+            masteredVocab: JSON.parse(localStorage.getItem('lb_vocab') || '[]'),
+
+            init() {
+                this.updateStats();
+                readingModule.render();
+                grammarModule.render();
+                vocabModule.render();
+            },
+
+            updateStats() {
+                document.getElementById('xp-display').textContent = this.xp;
+                document.getElementById('streak-display').textContent = this.streak;
+                const pct = Math.min(100, Math.round((this.masteredVocab.length / pdfData.vocabList.length) * 100));
+                document.getElementById('mastery-bar').style.width = `${Math.max(8, pct)}%`;
+                document.getElementById('vocab-mastered-count').textContent = this.masteredVocab.length;
+                document.getElementById('vocab-total-count').textContent = pdfData.vocabList.length;
+
+                localStorage.setItem('lb_xp', this.xp);
+                localStorage.setItem('lb_streak', this.streak);
+                localStorage.setItem('lb_vocab', JSON.stringify(this.masteredVocab));
+            },
+
+            addXP(pts) {
+                this.xp += pts;
+                this.updateStats();
+            },
+
+            recordAnswer(isCorrect) {
+                if (isCorrect) {
+                    this.streak += 1;
+                    this.xp += 15;
+                } else {
+                    this.streak = 0;
+                }
+                this.updateStats();
+            },
+
+            toast(msg, type = 'info') {
+                const box = document.getElementById('toast-box');
+                const el = document.createElement('div');
+                const styles = {
+                    info: 'bg-slate-900/95 border-sky-500/50 text-sky-200',
+                    good: 'bg-emerald-950/95 border-emerald-500/60 text-emerald-200',
+                    bad: 'bg-rose-950/95 border-rose-500/60 text-rose-200'
+                };
+                el.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-extrabold text-center animate-pop ${styles[type] || styles.info}`;
+                el.textContent = msg;
+                box.appendChild(el);
+                setTimeout(() => {
+                    el.style.opacity = '0';
+                    el.style.transition = 'opacity 0.25s';
+                    setTimeout(() => el.remove(), 250);
+                }, 2800);
+            }
+        };
+
+        const nav = {
+            switchTab(tabId) {
+                sfx.tap();
+                ['tab-reading', 'tab-grammar', 'tab-vocab', 'tab-games'].forEach(id => {
+                    document.getElementById(id).classList.add('hidden');
+                    const btn = document.getElementById(`btn-${id}`);
+                    btn.classList.remove('tab-active');
+                    btn.classList.add('bg-slate-900/70', 'text-slate-300');
+                });
+
+                document.getElementById(tabId).classList.remove('hidden');
+                const activeBtn = document.getElementById(`btn-${tabId}`);
+                activeBtn.classList.add('tab-active');
+                activeBtn.classList.remove('bg-slate-900/70', 'text-slate-300');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        };
+
+        /**
+         * 4. Module 1: Reading Passage & Translation
+         */
+        const readingModule = {
+            showTrans: true,
+
+            render() {
+                // Render bilingual sentences
+                const list = document.getElementById('passage-sentences-list');
+                list.innerHTML = pdfData.passageSentences.map((s, i) => `
+                    <div onclick="sfx.speak('${s.en.replace(/'/g, "\\'")}')" class="p-3.5 rounded-2xl bg-slate-900/80 hover:bg-sky-950/40 border border-slate-800 hover:border-sky-500/50 cursor-pointer transition group">
+                        <div class="flex items-start justify-between gap-3">
+                            <p class="en text-sm sm:text-base font-bold text-slate-100 group-hover:text-sky-300 transition leading-relaxed">
+                                ${s.en}
+                            </p>
+                            <span class="w-8 h-8 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition">
+                                <i class="fa-solid fa-volume-high text-xs"></i>
+                            </span>
+                        </div>
+                        <p class="passage-ar-line text-xs sm:text-sm text-emerald-300/90 font-medium mt-1.5 ${this.showTrans ? '' : 'hidden'}">
+                            ${s.ar}
+                        </p>
+                    </div>
+                `).join('');
+
+                // Render keywords
+                const kwGrid = document.getElementById('passage-keywords-grid');
+                kwGrid.innerHTML = pdfData.passageKeywords.map(k => `
+                    <button onclick="sfx.speak('${k.en}')" class="p-2.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-amber-500/50 text-right flex items-center justify-between gap-2 transition">
+                        <div>
+                            <span class="en block text-xs font-extrabold text-amber-300">${k.en}</span>
+                            <span class="block text-[11px] text-slate-300 font-bold">${k.ar}</span>
+                        </div>
+                        <span class="text-lg">${k.emoji}</span>
+                    </button>
+                `).join('');
+
+                // Render exact PDF passage questions
+                const qContainer = document.getElementById('passage-questions-container');
+                qContainer.innerHTML = pdfData.passageQuestions.map((item, qIdx) => `
+                    <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-2.5">
+                        <p class="text-xs sm:text-sm font-extrabold text-white">${item.q}</p>
+                        <div class="flex flex-wrap gap-2">
+                            ${item.options.map((opt, oIdx) => `
+                                <button id="pq-btn-${qIdx}-${oIdx}" onclick="readingModule.checkAnswer(${qIdx}, ${oIdx})" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 transition">
+                                    ${opt}
+                                </button>
+                            `).join('')}
+                        </div>
+                        <p id="pq-why-${qIdx}" class="hidden text-xs font-bold text-emerald-300 bg-emerald-950/50 border border-emerald-500/30 rounded-xl p-2.5"></p>
+                    </div>
+                `).join('');
+            },
+
+            speakFullPassage() {
+                const full = pdfData.passageSentences.map(s => s.en).join(' ');
+                sfx.speak(full);
+                app.toast('جاري قراءة القطعة كاملة بصوت واضح 🔊', 'info');
+            },
+
+            toggleAllTranslations() {
+                sfx.tap();
+                this.showTrans = !this.showTrans;
+                document.querySelectorAll('.passage-ar-line').forEach(el => {
+                    el.classList.toggle('hidden', !this.showTrans);
+                });
+            },
+
+            checkAnswer(qIdx, oIdx) {
+                const item = pdfData.passageQuestions[qIdx];
+                const isCorrect = oIdx === item.correct;
+                const whyEl = document.getElementById(`pq-why-${qIdx}`);
+
+                item.options.forEach((_, idx) => {
+                    const btn = document.getElementById(`pq-btn-${qIdx}-${idx}`);
+                    if (idx === item.correct) {
+                        btn.className = 'px-3 py-1.5 rounded-xl bg-emerald-600 border border-emerald-400 text-xs font-extrabold text-white';
+                    } else if (idx === oIdx && !isCorrect) {
+                        btn.className = 'px-3 py-1.5 rounded-xl bg-rose-600 border border-rose-400 text-xs font-extrabold text-white animate-shake';
+                    }
+                });
+
+                whyEl.classList.remove('hidden');
+                whyEl.textContent = item.why;
+
+                if (isCorrect) {
+                    sfx.good();
+                    app.recordAnswer(true);
+                } else {
+                    sfx.bad();
+                    app.recordAnswer(false);
+                }
+            }
+        };
+
+        /**
+         * 5. Module 2: Grammar Hacks (شفرات القواعد)
+         */
+        const grammarModule = {
+            render() {
+                const grid = document.getElementById('grammar-cards-grid');
+                grid.innerHTML = pdfData.grammarRules.map((rule, idx) => `
+                    <div class="glass rounded-3xl p-5 sm:p-6 border border-slate-800 hover:border-purple-500/40 transition flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-purple-500/15 text-purple-300 border border-purple-500/30">
+                                    ${rule.num}
+                                </span>
+                                <button onclick="sfx.speak('${rule.answer.replace(/'/g, "\\'")}')" class="text-xs text-sky-400 hover:text-sky-300 font-bold flex items-center gap-1">
+                                    <i class="fa-solid fa-volume-high"></i> اسمع الجواب
+                                </button>
+                            </div>
+                            <h3 class="font-black text-base text-white mb-3">${rule.title}</h3>
+
+                            <!-- Exact Exam Question Box -->
+                            <div class="p-3.5 rounded-2xl bg-slate-950/90 border border-slate-800 mb-3">
+                                <p class="en text-sm sm:text-base font-bold text-slate-200 text-center">
+                                    ${rule.questionEn}
+                                </p>
+                            </div>
+
+                            <!-- Interactive Reveal Answer -->
+                            <div class="flex items-center justify-between bg-emerald-950/40 border border-emerald-500/30 rounded-2xl px-4 py-2.5">
+                                <span class="text-xs font-bold text-emerald-300">الجواب الصحيح:</span>
+                                <span class="en text-sm sm:text-base font-black text-emerald-400">${rule.answer}</span>
+                            </div>
+                        </div>
+
+                        <!-- Saudi Lightning Hack Box -->
+                        <div class="p-4 rounded-2xl bg-gradient-to-l from-amber-500/15 to-purple-500/10 border border-amber-500/30">
+                            <h4 class="text-xs font-black text-amber-300 mb-1">${rule.hackTitle}</h4>
+                            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed font-medium">
+                                ${rule.hackText}
+                            </p>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        };
+
+        /**
+         * 6. Module 3: Vocabulary & Spelling Flashcards
+         */
+        const vocabModule = {
+            currentFilter: 'all',
+
+            filter(cat) {
+                sfx.tap();
+                this.currentFilter = cat;
+                ['all', 'pictures', 'meaning', 'spelling'].forEach(c => {
+                    const btn = document.getElementById(`vfilter-${c}`);
+                    if (c === cat) {
+                        btn.className = 'px-4 py-2 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-xs transition';
+                    } else {
+                        btn.className = 'px-4 py-2 rounded-xl bg-slate-900 text-slate-300 border border-slate-700 font-extrabold text-xs transition';
+                    }
+                });
+                this.render();
+            },
+
+            toggleMastered(id, event) {
+                event.stopPropagation();
+                const idx = app.masteredVocab.indexOf(id);
+                if (idx === -1) {
+                    app.masteredVocab.push(id);
+                    sfx.good();
+                    app.addXP(20);
+                    app.toast('كفو! تمت إضافة الكلمة لقائمة المحفوظات ⚡ (+20 XP)', 'good');
+                } else {
+                    app.masteredVocab.splice(idx, 1);
+                    sfx.tap();
+                }
+                app.updateStats();
+                this.render();
+            },
+
+            render() {
+                const grid = document.getElementById('vocab-flashcards-grid');
+                const items = this.currentFilter === 'all'
+                    ? pdfData.vocabList
+                    : pdfData.vocabList.filter(v => v.category === this.currentFilter);
+
+                grid.innerHTML = items.map(v => {
+                    const isMastered = app.masteredVocab.includes(v.id);
+                    return `
+                    <div onclick="this.classList.toggle('flipped'); sfx.tap();" class="perspective h-64 cursor-pointer select-none">
+                        <div class="flip-inner relative w-full h-full">
+                            <!-- FRONT OF CARD -->
+                            <div class="flip-front absolute inset-0 glass rounded-3xl p-5 border ${isMastered ? 'border-emerald-500/60' : 'border-slate-800'} flex flex-col justify-between">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300">
+                                        ${v.examTag}
+                                    </span>
+                                    <button onclick="event.stopPropagation(); sfx.speak('${v.en}')" class="w-9 h-9 rounded-xl bg-sky-500/15 hover:bg-sky-500/30 text-sky-400 flex items-center justify-center transition" title="استمع للنطق">
+                                        <i class="fa-solid fa-volume-high"></i>
+                                    </button>
+                                </div>
+
+                                <div class="text-center my-auto">
+                                    <div class="text-4xl mb-2">${v.emoji}</div>
+                                    <h3 class="en text-2xl font-extrabold text-white tracking-wide">${v.en}</h3>
+                                    ${v.missingView ? `<p class="en text-xs font-bold text-amber-400 mt-1">في الاختبار: <span class="bg-amber-500/20 px-2 py-0.5 rounded">${v.missingView}</span></p>` : ''}
+                                    <p class="text-sm font-bold text-emerald-400 mt-1">${v.ar}</p>
+                                </div>
+
+                                <div class="flex items-center justify-between pt-2 border-t border-slate-800/80">
+                                    <span class="text-[11px] text-slate-400"><i class="fa-solid fa-rotate ml-1"></i> اضغط لحيلة الحفظ</span>
+                                    <button onclick="vocabModule.toggleMastered('${v.id}', event)" class="px-3 py-1 rounded-xl text-xs font-extrabold transition ${isMastered ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                                        ${isMastered ? 'محفوظة ✓' : 'حفظتها ⚡'}
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- BACK OF CARD (MNEMONIC HACK) -->
+                            <div class="flip-back absolute inset-0 rounded-3xl p-5 bg-gradient-to-br from-indigo-950 to-slate-900 border-2 border-amber-500/50 flex flex-col justify-between text-center">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-black text-amber-400"><i class="fa-solid fa-lightbulb ml-1"></i> حيلة الحفظ السريع</span>
+                                    <span class="en text-xs font-bold text-slate-400">${v.en}</span>
+                                </div>
+
+                                <p class="text-sm sm:text-base font-bold text-white leading-relaxed my-auto">
+                                    ${v.trick}
+                                </p>
+
+                                <button onclick="event.stopPropagation(); sfx.speak('${v.en}')" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs btn-3d">
+                                    <i class="fa-solid fa-volume-high ml-1"></i> كرر نطقها الآن
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `}).join('');
+            }
+        };
+
+        /**
+         * 7. Module 4: Mini-Games & Mock Exam Engine (100% Based on PDF)
+         */
+        const gamesEngine = {
+            currentType: null,
+            questions: [],
+            index: 0,
+            score: 0,
+            correctCount: 0,
+            answered: false,
+
+            buildQuestionBank(type) {
+                // Full Quiz & Mock Exam Questions directly from PDF
+                const allExamQuestions = [
+                    {
+                        q: "1. Where is Sami's restaurant? (من القطعة)",
+                        options: ["a- Jeddah", "b- Tabuk", "c- Dammam"],
+                        correct: 0,
+                        exp: "Sami opened a new restaurant in Jeddah (في جدة)."
+                    },
+                    {
+                        q: "2. Who took their order? (من القطعة)",
+                        options: ["a- The chef", "b- The waiter", "c- The manager"],
+                        correct: 1,
+                        exp: "The waiter took their order (النادل)."
+                    },
+                    {
+                        q: "3. What was their main dish? (من القطعة)",
+                        options: ["a- pasta", "b- steak", "c- grilled chicken"],
+                        correct: 2,
+                        exp: "They ordered grilled chicken as a main dish (دجاج مشوي)."
+                    },
+                    {
+                        q: "4. Ali and Omar ordered salad as an appetizer. (صح أم خطأ؟)",
+                        options: ["✓ صح (True)", "✗ خطأ (False)"],
+                        correct: 1,
+                        exp: "خطأ (✗)! طلبوا شوربة (soup) كمقبلات وليس سلطة."
+                    },
+                    {
+                        q: "5. The food was delicious. (صح أم خطأ؟)",
+                        options: ["✓ صح (True)", "✗ خطأ (False)"],
+                        correct: 0,
+                        exp: "صح (✓)! الطعام كان لذيذاً والأسعار معقولة."
+                    },
+                    {
+                        q: "6. How often ____ you work out?",
+                        options: ["a- do", "b- does", "c- is"],
+                        correct: 0,
+                        exp: "الضمير (you) ياخذ (do) في المضارع البسيط."
+                    },
+                    {
+                        q: "7. Where ____ the football game?",
+                        options: ["a- was", "b- am", "c- were"],
+                        correct: 0,
+                        exp: "(the football game) مفرد، والمفرد ياخذ (was)."
+                    },
+                    {
+                        q: "8. Omar ____ Math yesterday.",
+                        options: ["a- study", "b- studied", "c- studying"],
+                        correct: 1,
+                        exp: "وجود كلمة (yesterday = أمس) يدل على الماضي (studied)."
+                    },
+                    {
+                        q: "9. The tea is hot ____ I can drink it.",
+                        options: ["a- too", "b- enough", "c- much"],
+                        correct: 1,
+                        exp: "(enough) تجي بعد الصفة (hot) وتدل على الكفاية."
+                    },
+                    {
+                        q: "10. There are ____ burgers.",
+                        options: ["a- a", "b- any", "c- some"],
+                        correct: 2,
+                        exp: "الجملة مثبتة وجمع (burgers) فنختار (some)."
+                    },
+                    {
+                        q: "11. He's a ____. He knows how to cook.",
+                        options: ["a- architect", "b- chef", "c- teacher"],
+                        correct: 1,
+                        exp: "اللي يعرف يطبخ (cook) هو الطباخ (chef)."
+                    },
+                    {
+                        q: "12. Thuluth is a long and elegant ____.",
+                        options: ["a- Kufic", "b- script", "c- shuttle"],
+                        correct: 1,
+                        exp: "خط الثلث هو خط عربي أنيق (script)."
+                    },
+                    {
+                        q: "13. Choose the missing letter: Would you like some co...fee?",
+                        options: ["a- f", "b- u", "c- m"],
+                        correct: 0,
+                        exp: "كلمة قهوة تكتب (coffee) بدبل f."
+                    },
+                    {
+                        q: "14. Choose the missing letter: Skateboarding is an exciting hob....y.",
+                        options: ["a- b", "b- s", "c- g"],
+                        correct: 0,
+                        exp: "كلمة هواية تكتب (hobby) بدبل b."
+                    },
+                    {
+                        q: "15. Write the missing letter: a.......tist (فنان / رسام)",
+                        options: ["r (artist)", "s (astist)", "n (antist)"],
+                        correct: 0,
+                        exp: "الحرف الناقص هو (r) لتصبح (artist)."
+                    },
+                    {
+                        q: "16. Write the missing letter: a......tronaut (رائد فضاء)",
+                        options: ["s (astronaut)", "r (artronaut)", "c (actronaut)"],
+                        correct: 0,
+                        exp: "الحرف الناقص هو (s) لتصبح (astronaut)."
+                    }
+                ];
+
+                const spellingQuestions = [
+                    {
+                        q: "أكمل الحرف الناقص: Would you like some co...fee? ☕",
+                        options: ["f (coffee)", "u (coufee)", "m (comfee)"],
+                        correct: 0,
+                        exp: "coffee = قهوة (ناقصها حرف f)."
+                    },
+                    {
+                        q: "أكمل الحرف الناقص: Skateboarding is an exciting hob....y 🎨",
+                        options: ["b (hobby)", "s (hobsy)", "g (hobgy)"],
+                        correct: 0,
+                        exp: "hobby = هواية (ناقصها حرف b)."
+                    },
+                    {
+                        q: "أكمل الحرف الناقص: a.......tist (فنان / رسام) 🖌️",
+                        options: ["r (artist)", "l (altist)", "s (astist)"],
+                        correct: 0,
+                        exp: "artist = فنان (ناقصها حرف r)."
+                    },
+                    {
+                        q: "أكمل الحرف الناقص: a......tronaut (رائد فضاء) 👨‍🚀",
+                        options: ["s (astronaut)", "r (artronaut)", "t (attronaut)"],
+                        correct: 0,
+                        exp: "astronaut = رائد فضاء (ناقصها حرف s)."
+                    },
+                    {
+                        q: "أي كلمة تعني (روبيان / جمبري) 🍤 في السؤال الرابع؟",
+                        options: ["shrimp", "Stadium", "cheese cake", "video games"],
+                        correct: 0,
+                        exp: "shrimp = روبيان."
+                    },
+                    {
+                        q: "أي كلمة تعني (ملعب رياضي) 🏟️ في السؤال الرابع؟",
+                        options: ["Stadium", "shrimp", "script", "chef"],
+                        correct: 0,
+                        exp: "Stadium = ملعب رياضي."
+                    }
+                ];
+
+                if (type === 'spelling') return spellingQuestions;
+                if (type === 'mock') return allExamQuestions; // Ordered just like the exam!
+                return [...allExamQuestions].sort(() => Math.random() - 0.5);
+            },
+
+            startGame(type) {
+                sfx.tap();
+                this.currentType = type;
+                document.getElementById('games-hub-view').classList.add('hidden');
+                const arena = document.getElementById('active-game-arena');
+                arena.classList.remove('hidden');
+
+                if (type === 'builder') {
+                    this.startSentenceBuilder();
+                    return;
+                }
+
+                this.questions = this.buildQuestionBank(type);
+                this.index = 0;
+                this.score = 0;
+                this.correctCount = 0;
+                this.renderQuizQuestion();
+            },
+
+            exitArena() {
+                sfx.tap();
+                document.getElementById('active-game-arena').classList.add('hidden');
+                document.getElementById('games-hub-view').classList.remove('hidden');
+            },
+
+            renderQuizQuestion() {
+                this.answered = false;
+                const qObj = this.questions[this.index];
+                const arena = document.getElementById('active-game-arena');
+                const titleMap = {
+                    quiz: 'تحدي البرق السريع ⚡',
+                    spelling: 'قناص الحروف الناقصة 🎯',
+                    mock: 'محاكاة الاختبار النهائي 📝'
+                };
+
+                arena.innerHTML = `
+                    <div class="glass rounded-3xl p-5 sm:p-8 border border-sky-500/30 animate-pop">
+                        <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-800">
+                            <button onclick="gamesEngine.exitArena()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300">
+                                <i class="fa-solid fa-arrow-right ml-1"></i> رجوع للألعاب
+                            </button>
+                            <span class="text-xs font-black text-sky-400">${titleMap[this.currentType]}</span>
+                            <span class="px-3 py-1 rounded-xl bg-slate-900 border border-slate-700 text-xs font-extrabold text-amber-400">
+                                ${this.index + 1} / ${this.questions.length}
+                            </span>
+                        </div>
+
+                        <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-5 mb-5">
+                            <h3 class="text-base sm:text-lg font-extrabold text-white leading-relaxed">${qObj.q}</h3>
+                        </div>
+
+                        <div class="space-y-2.5 mb-5">
+                            ${qObj.options.map((opt, idx) => `
+                                <button id="g-opt-${idx}" onclick="gamesEngine.answerQuiz(${idx})" class="w-full text-right p-4 rounded-2xl bg-slate-900 hover:bg-sky-950/50 border-2 border-slate-800 hover:border-sky-500 text-sm sm:text-base font-bold text-slate-200 transition btn-3d">
+                                    <span class="en">${opt}</span>
+                                </button>
+                            `).join('')}
+                        </div>
+
+                        <div id="g-feedback" class="hidden rounded-2xl p-4 bg-slate-900 border border-slate-700 space-y-3 animate-pop">
+                            <p id="g-feedback-text" class="text-xs sm:text-sm font-bold leading-relaxed"></p>
+                            <button onclick="gamesEngine.nextQuiz()" class="w-full py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-black text-sm btn-3d">
+                                ${this.index + 1 < this.questions.length ? 'السؤال التالي ⬅️' : 'عرض النتيجة النهائية 🏆'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            },
+
+            answerQuiz(selectedIdx) {
+                if (this.answered) return;
+                this.answered = true;
+
+                const qObj = this.questions[this.index];
+                const isCorrect = selectedIdx === qObj.correct;
+
+                qObj.options.forEach((_, idx) => {
+                    const btn = document.getElementById(`g-opt-${idx}`);
+                    btn.disabled = true;
+                    if (idx === qObj.correct) {
+                        btn.className = 'w-full text-right p-4 rounded-2xl bg-emerald-600/30 border-2 border-emerald-500 text-sm sm:text-base font-bold text-white';
+                    } else if (idx === selectedIdx && !isCorrect) {
+                        btn.className = 'w-full text-right p-4 rounded-2xl bg-rose-600/30 border-2 border-rose-500 text-sm sm:text-base font-bold text-white animate-shake';
+                    } else {
+                        btn.classList.add('opacity-40');
+                    }
+                });
+
+                const fb = document.getElementById('g-feedback');
+                const fbText = document.getElementById('g-feedback-text');
+                fb.classList.remove('hidden');
+
+                if (isCorrect) {
+                    sfx.good();
+                    app.recordAnswer(true);
+                    this.correctCount += 1;
+                    fbText.className = 'text-xs sm:text-sm font-bold text-emerald-300';
+                    fbText.textContent = `✅ بطل! ${qObj.exp}`;
+                } else {
+                    sfx.bad();
+                    app.recordAnswer(false);
+                    fbText.className = 'text-xs sm:text-sm font-bold text-rose-300';
+                    fbText.textContent = `❌ انتبه: ${qObj.exp}`;
+                }
+            },
+
+            nextQuiz() {
+                sfx.tap();
+                this.index += 1;
+                if (this.index < this.questions.length) {
+                    this.renderQuizQuestion();
+                } else {
+                    this.showFinalResult();
+                }
+            },
+
+            showFinalResult() {
+                const total = this.questions.length;
+                const pct = Math.round((this.correctCount / total) * 100);
+                const scoreOutOf20 = Math.round((this.correctCount / total) * 20);
+                const isChamp = pct >= 85;
+
+                if (isChamp) sfx.celebrate();
+                else sfx.good();
+
+                const arena = document.getElementById('active-game-arena');
+                arena.innerHTML = `
+                    <div class="glass rounded-3xl p-6 sm:p-9 border ${isChamp ? 'border-amber-500/50' : 'border-sky-500/30'} text-center animate-pop">
+                        <div class="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-4xl text-white shadow-xl mb-4">
+                            <i class="fa-solid ${isChamp ? 'fa-trophy' : 'fa-medal'}"></i>
+                        </div>
+                        <h3 class="text-2xl font-black text-white mb-2">
+                            ${isChamp ? 'كفو يا بطل! مستعد للاختبار 100% 🔥' : 'أداء ممتاز! راجع الأخطاء وبتجيب الفل مارك 💪'}
+                        </h3>
+                        <p class="text-sm text-slate-400 mb-6">
+                            جاوبت صح على <strong class="text-emerald-400">${this.correctCount}</strong> من أصل <strong>${total}</strong> أسئلة
+                        </p>
+
+                        ${this.currentType === 'mock' ? `
+                            <div class="max-w-xs mx-auto mb-6 p-4 rounded-2xl bg-slate-900 border-2 border-emerald-500/40">
+                                <span class="text-xs text-slate-400 block">درجتك التقديرية في الاختبار</span>
+                                <span class="text-3xl font-black text-emerald-400">${scoreOutOf20} / 20</span>
+                            </div>
+                        ` : ''}
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <button onclick="gamesEngine.startGame('${this.currentType}')" class="py-3.5 px-5 rounded-2xl bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-sm btn-3d">
+                                <i class="fa-solid fa-rotate-right ml-1"></i> أعد التحدي
+                            </button>
+                            <button onclick="gamesEngine.exitArena()" class="py-3.5 px-5 rounded-2xl bg-gradient-to-l from-sky-600 to-purple-600 text-white font-extrabold text-sm btn-3d">
+                                <i class="fa-solid fa-gamepad ml-1"></i> اختر لعبة ثانية
+                            </button>
+                        </div>
+                    </div>
+                `;
+            },
+
+            /**
+             * Game 3: Interactive Tap-to-Build Sentence Puzzle (Question 3 in PDF)
+             */
+            builderTasks: [
+                {
+                    title: "السؤال 3 (A): رتب الجملة التالية (reorder)",
+                    prompt: "sometimes / She / dinner / cooks.",
+                    words: ["cooks", "She", "dinner.", "sometimes"],
+                    target: "She sometimes cooks dinner.",
+                    tip: "نبدأ بـ She ثم ظرف التكرار sometimes ثم الفعل cooks ثم dinner."
+                },
+                {
+                    title: "السؤال 3 (B): أجب بالنفي على السؤال (answer)",
+                    prompt: "Is there any milk? ➔ No, ______________",
+                    words: ["any", "there", "milk.", "No,", "isn't"],
+                    target: "No, there isn't any milk.",
+                    tip: "نعكس Is there لتصبح there isn't مع No ونكمل any milk."
+                }
+            ],
+            builderIdx: 0,
+            selectedWords: [],
+
+            startSentenceBuilder() {
+                this.builderIdx = 0;
+                this.loadBuilderRound();
+            },
+
+            loadBuilderRound() {
+                const task = this.builderTasks[this.builderIdx];
+                this.selectedWords = [];
+                const arena = document.getElementById('active-game-arena');
+
+                arena.innerHTML = `
+                    <div class="glass rounded-3xl p-5 sm:p-8 border border-purple-500/30 animate-pop">
+                        <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-800">
+                            <button onclick="gamesEngine.exitArena()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300">
+                                <i class="fa-solid fa-arrow-right ml-1"></i> رجوع
+                            </button>
+                            <span class="text-xs font-black text-purple-300">${task.title}</span>
+                            <span class="text-xs font-bold text-slate-400">${this.builderIdx + 1} / ${this.builderTasks.length}</span>
+                        </div>
+
+                        <p class="text-xs text-slate-400 mb-2">المطلوب في الورقة:</p>
+                        <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 mb-4 text-center">
+                            <span class="en text-sm sm:text-base font-bold text-amber-300">${task.prompt}</span>
+                        </div>
+
+                        <!-- Drop / Built Sentence Box -->
+                        <div id="builder-output" class="en min-h-[64px] p-4 rounded-2xl bg-slate-900/90 border-2 border-dashed border-purple-500/40 flex flex-wrap items-center justify-center gap-2 mb-5">
+                            <span class="text-xs text-slate-500 font-arabic">اضغط على الكلمات بالأسفل بالترتيب الصحيح...</span>
+                        </div>
+
+                        <!-- Word Bank -->
+                        <div id="builder-bank" class="en flex flex-wrap items-center justify-center gap-2.5 mb-6">
+                            ${task.words.map((w, i) => `
+                                <button id="bword-${i}" onclick="gamesEngine.pickWord(${i}, '${w.replace(/'/g, "\\'")}')" class="px-4 py-2.5 rounded-xl bg-purple-600/20 hover:bg-purple-600/40 border border-purple-500/40 text-white font-bold text-sm sm:text-base btn-3d">
+                                    ${w}
+                                </button>
+                            `).join('')}
+                        </div>
+
+                        <div class="flex gap-3">
+                            <button onclick="gamesEngine.loadBuilderRound()" class="px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs">
+                                <i class="fa-solid fa-rotate-left ml-1"></i> مسح وإعادة
+                            </button>
+                            <button onclick="gamesEngine.verifySentence()" class="flex-1 py-3 rounded-xl bg-gradient-to-l from-purple-600 to-pink-600 text-white font-black text-sm btn-3d">
+                                تحقق من ترتيبي ✓
+                            </button>
+                        </div>
+                    </div>
+                `;
+            },
+
+            pickWord(idx, word) {
+                sfx.tap();
+                const btn = document.getElementById(`bword-${idx}`);
+                btn.disabled = true;
+                btn.classList.add('opacity-25');
+                this.selectedWords.push(word);
+
+                const out = document.getElementById('builder-output');
+                out.innerHTML = this.selectedWords.map(w => `
+                    <span class="px-3.5 py-1.5 rounded-xl bg-purple-600 text-white font-bold text-sm sm:text-base shadow">${w}</span>
+                `).join('');
+            },
+
+            verifySentence() {
+                const task = this.builderTasks[this.builderIdx];
+                const built = this.selectedWords.join(' ');
+
+                if (built === task.target) {
+                    sfx.good();
+                    sfx.speak(task.target);
+                    app.recordAnswer(true);
+                    app.toast(`ممتاز! الجملة صحيحة 100%: ${task.target}`, 'good');
+
+                    setTimeout(() => {
+                        this.builderIdx += 1;
+                        if (this.builderIdx < this.builderTasks.length) {
+                            this.loadBuilderRound();
+                        } else {
+                            sfx.celebrate();
+                            this.exitArena();
+                            app.toast('أنهيت جميع أسئلة الترتيب والإجابة بنجاح 🏆', 'good');
+                        }
+                    }, 1500);
+                } else {
+                    sfx.bad();
+                    app.recordAnswer(false);
+                    app.toast(`الترتيب غير دقيق! تذكر: ${task.tip}`, 'bad');
+                }
+            }
+        };
+
+        // Initialize on page load
+        window.addEventListener('DOMContentLoaded', () => app.init());
+    </script>
+</body>
+</html>
